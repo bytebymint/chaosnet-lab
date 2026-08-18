@@ -1,2 +1,3 @@
 $ErrorActionPreference = "Stop"
-python -m chaosnet
+$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+& (Join-Path $Root "run.py") @args

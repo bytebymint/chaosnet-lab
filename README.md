@@ -39,6 +39,20 @@ The Linux backend implements reversible, ownership-scoped impairment for an alre
 
 Requirements: Python 3.12+ and the dependencies declared in `pyproject.toml`.
 
+### Windows installer and runner
+
+From a PowerShell prompt in the project directory:
+
+```powershell
+.\install-chaosnet.ps1
+.\run.py
+```
+
+The installer creates `.venv` and installs ChaosNet in editable mode. `run.py`
+automatically uses that environment when present, so it is the recommended
+launcher for both the UI and command-line options. Npcap is not installed
+silently; use the visible prerequisite flow in the Windows setup page.
+
 ```powershell
 python -m pip install -e .
 python -m chaosnet
