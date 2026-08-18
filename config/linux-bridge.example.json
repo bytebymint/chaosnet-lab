@@ -1,0 +1,18 @@
+{
+  "enabled": false,
+  "authorization_acknowledgement": "",
+  "network_id": "replace-with-authorized-network-id",
+  "mode": "bridge",
+  "bridge_name": "br0",
+  "upstream_interface": "eth0",
+  "downstream_interface": "eth1",
+  "downstream_subnets": ["192.0.2.0/24"],
+  "protected_addresses": ["192.0.2.2"],
+  "allow_unprotected_control_plane": false,
+  "device_addresses": {
+    "work-laptop": "192.0.2.10",
+    "printer": "192.0.2.20"
+  },
+  "state_database_path": "/var/lib/chaosnet/chaosnet.db",
+  "update_interval_seconds": 1.0
+}

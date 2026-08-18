@@ -1,0 +1,28 @@
+{
+  "enabled": false,
+  "authorization_acknowledgement": "",
+  "network_id": "replace-with-authorized-windows-lab",
+  "mode": "gateway",
+  "upstream_interface": "Ethernet WAN",
+  "downstream_interface": "Ethernet LAN",
+  "downstream_subnets": ["192.0.2.0/24"],
+  "protected_addresses": ["192.0.2.2"],
+  "allow_unprotected_control_plane": false,
+  "device_addresses": {
+    "work-laptop": "192.0.2.10",
+    "phone": "192.0.2.11",
+    "printer": "192.0.2.20"
+  },
+  "device_groups": {
+    "Work": ["work-laptop"],
+    "Personal": ["phone"]
+  },
+  "windivert_dll_path": "C:\\Program Files\\ChaosNet\\WinDivert\\WinDivert.dll",
+  "state_database_path": "C:\\ProgramData\\ChaosNet\\chaosnet.db",
+  "queue_length": 8192,
+  "queue_size_bytes": 16777216,
+  "queue_time_ms": 2000,
+  "max_delayed_packets": 4096,
+  "max_delayed_bytes": 16777216,
+  "update_interval_seconds": 0.5
+}

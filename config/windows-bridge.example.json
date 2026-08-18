@@ -1,0 +1,25 @@
+{
+  "enabled": false,
+  "authorization_acknowledgement": "",
+  "network_id": "replace-with-authorized-windows-lab",
+  "mode": "bridge",
+  "upstream_interface": "Bridge Upstream",
+  "downstream_interface": "Bridge Downstream",
+  "downstream_subnets": ["192.0.2.0/24"],
+  "protected_addresses": ["192.0.2.2"],
+  "allow_unprotected_control_plane": false,
+  "device_addresses": {
+    "test-client": "192.0.2.10"
+  },
+  "device_groups": {
+    "Test Clients": ["test-client"]
+  },
+  "windivert_dll_path": "C:\\Program Files\\ChaosNet\\WinDivert\\WinDivert.dll",
+  "state_database_path": "C:\\ProgramData\\ChaosNet\\chaosnet.db",
+  "queue_length": 8192,
+  "queue_size_bytes": 16777216,
+  "queue_time_ms": 2000,
+  "max_delayed_packets": 4096,
+  "max_delayed_bytes": 16777216,
+  "update_interval_seconds": 0.5
+}

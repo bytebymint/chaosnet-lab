@@ -1,0 +1,39 @@
+{
+  "enabled": false,
+  "authorization_acknowledgement": "I_AM_AUTHORIZED_TO_ARP_REDIRECT_THIS_ISOLATED_LAB",
+  "isolated_lab": true,
+  "network_id": "replace-with-isolated-lab-id",
+  "mode": "gateway",
+  "upstream_interface": "Ethernet",
+  "downstream_interface": "Ethernet",
+  "downstream_subnets": ["192.168.50.0/24"],
+  "redirector": {
+    "ipv4": "192.168.50.2",
+    "mac": "02:00:00:00:00:02"
+  },
+  "gateway": {
+    "ipv4": "192.168.50.1",
+    "mac": "02:00:00:00:00:01"
+  },
+  "victims": {
+    "test-client": {
+      "ipv4": "192.168.50.10",
+      "mac": "02:00:00:00:00:10"
+    }
+  },
+  "protected_addresses": ["192.168.50.2"],
+  "allow_unprotected_control_plane": false,
+  "device_groups": {
+    "Test Clients": ["test-client"]
+  },
+  "state_database_path": "C:\\ProgramData\\ChaosNet\\chaosnet-arp-lab.db",
+  "max_duration_seconds": 300,
+  "refresh_interval_seconds": 2.0,
+  "restore_repetitions": 5,
+  "queue_length": 4096,
+  "queue_size_bytes": 8388608,
+  "queue_time_ms": 2000,
+  "max_delayed_packets": 2048,
+  "max_delayed_bytes": 8388608,
+  "update_interval_seconds": 0.5
+}

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chaosnet-lab"
+version = "0.3.0"
+description = "A whole-network chaos engineering and recovery laboratory"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "ChaosNet contributors" }]
+dependencies = [
+  "PySide6>=6.8",
+  "pydantic>=2.9",
+  "SQLAlchemy>=2.0",
+  "psutil>=6.0",
+  "scapy>=2.6,<3; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+windows-arp = []
+
+[project.scripts]
+chaosnet = "chaosnet.main:main"
+chaosnet-recover = "chaosnet.cli:recover_main"
+chaosnet-real = "chaosnet.cli:real_main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["chaosnet"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"chaosnet/main.py" = ["E402"]
